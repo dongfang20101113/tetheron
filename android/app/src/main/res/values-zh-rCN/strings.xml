@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- ===== Shared by several screens ===== -->
+    <string name="common_back">返回</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_continue">继续</string>
+    <string name="common_connect">连接</string>
+    <string name="common_skip_for_now">暂时跳过</string>
+    <!-- State of a permission. -->
+    <string name="common_granted">已授权</string>
+    <!-- State of a permission. -->
+    <string name="common_not_granted">未授权</string>
+    <!-- Stands in for the name of a PC when the name is not known, in lists and after "to", for example "Sent to PC". -->
+    <string name="common_pc_fallback">电脑</string>
+    <!-- Stands in for the name of a PC at the start of a sentence when the name is not known. -->
+    <string name="common_your_pc_start">你的电脑</string>
+
+    <!-- ===== Notification channels (Android settings > Notifications) ===== -->
+    <string name="channel_status_name">连接状态</string>
+    <string name="channel_status_desc">常驻通知，显示 Tetheron 是否已连接到你的电脑</string>
+    <string name="channel_pairing_name">配对请求</string>
+    <string name="channel_pairing_desc">电脑通过 Tetheron 或蓝牙请求与本机配对时显示</string>
+    <string name="channel_transfers_name">文件传输</string>
+    <string name="channel_transfers_desc">显示接收文件的请求、传输进度以及电脑发来的确认请求</string>
+    <string name="channel_ring_name">查找手机</string>
+    <string name="channel_ring_desc">通过电脑让本机响铃时显示全屏提醒</string>
+
+    <!-- ===== Status notification of the background service ===== -->
+    <string name="status_disconnected">未连接到任何电脑</string>
+    <string name="status_connecting">正在查找你的电脑…</string>
+    <!-- %1$s: name of the PC. -->
+    <string name="status_connected_one">已连接到 %1$s</string>
+    <!-- %1$d: number of PCs, always 2 or more. -->
+    <string name="status_connected_many">已连接到 %1$d 台电脑</string>
+    <string name="status_no_paired">单击与电脑配对</string>
+    <!-- Button on the status notification and on the "find my phone" alert. -->
+    <string name="action_stop">停止</string>
+    <string name="action_send_clipboard">发送剪贴板内容</string>
+
+    <!-- ===== Onboarding: welcome ===== -->
+    <string name="onboarding_welcome_title">欢迎使用 Tetheron</string>
+    <string name="onboarding_welcome_body">Tetheron 通过局域网将这部手机与你的 Linux 电脑连接起来。通知、电量和回复在两台设备之间直接传输，全程采用端到端加密，无需账号，也不经过云端。\n\n接下来，请授予 Tetheron 所需的权限，使其能在后台稳定运行。</string>
+    <string name="onboarding_welcome_start">开始使用</string>
+
+    <!-- ===== Onboarding: status notification permission ===== -->
+    <string name="onboarding_notif_perm_title">显示状态通知</string>
+    <string name="onboarding_notif_perm_body">Tetheron 与电脑保持连接时，Android 要求显示一条小型静默通知。除了配对请求，Tetheron 本身只会发送这条通知。</string>
+    <string name="onboarding_notif_perm_allow">允许发送通知</string>
+    <!-- The permission was granted. -->
+    <string name="onboarding_notif_perm_granted">已授权</string>
+
+    <!-- ===== Onboarding: notification access ===== -->
+    <string name="onboarding_notif_access_title">通知读取权限</string>
+    <string name="onboarding_notif_access_body">Tetheron 需要获得通知使用权，才能将通知同步到电脑。请点击下方按钮，在列表中找到 Tetheron 并打开开关。</string>
+    <string name="onboarding_notif_access_open">打开通知权限设置</string>
+    <string name="onboarding_notif_access_on">已获得通知权限</string>
+    <!-- Title of the help card after the user came back without turning the switch on. -->
+    <string name="onboarding_notif_access_restricted_title_attempted">开关是灰色的？请先允许受限设置</string>
+    <string name="onboarding_notif_access_restricted_title">应用是从应用商店以外的来源安装的吗？</string>
+    <!-- Steps 1 to 4 of a numbered list. Use the wording of Android's own settings where you can. -->
+    <string name="onboarding_notif_access_restricted_step1">长按 Tetheron 图标，打开“应用信息”（也可以前往“设置 → 应用 → Tetheron”）。</string>
+    <string name="onboarding_notif_access_restricted_step2">点击右上角的 ⋮ 菜单。</string>
+    <string name="onboarding_notif_access_restricted_step3">选择“允许受限设置”并确认。</string>
+    <string name="onboarding_notif_access_restricted_step4">返回此处，重新打开通知权限设置，然后就能操作开关了。</string>
+    <string name="onboarding_notif_access_restricted_note">在 Android 13 及更高版本中，从应用商店以外的来源安装的应用需要先允许受限设置，才能开启通知使用权。此操作只需进行一次即可。</string>
+
+    <!-- ===== Onboarding: battery optimisation ===== -->
+    <string name="onboarding_battery_title">在后台保持连接</string>
+    <string name="onboarding_battery_body">息屏后，安卓系统可能会暂停 Tetheron，导致通知停止同步。为 Tetheron 关闭电池优化，就可以保持与电脑的连接。Tetheron 不使用唤醒锁，仅在收到数据时唤醒。</string>
+    <string name="onboarding_battery_allow">允许不受限制地使用电池</string>
+    <string name="onboarding_battery_off">已为 Tetheron 关闭电池优化。</string>
+
+    <!-- ===== Onboarding: Samsung tip (shown on Samsung phones only) ===== -->
+    <string name="onboarding_samsung_title">如果你使用的是三星手机，还需完成一步</string>
+    <string name="onboarding_samsung_body">即使关闭了电池优化，One UI 仍可能很快让应用进入休眠。请将 Tetheron 添加到“从不休眠的应用程序”列表，让它持续运行：</string>
+    <!-- A path in Samsung's settings. Use the wording of Samsung's settings in your language. -->
+    <string name="onboarding_samsung_card_title">设置 → 电池</string>
+    <!-- Steps 1 to 4 of a numbered list. Use the wording of Samsung's settings in your language. -->
+    <string name="onboarding_samsung_step1">打开“设置 → 电池”（或“电池和设备维护 → 电池”）。</string>
+    <string name="onboarding_samsung_step2">点击“后台使用限制”。</string>
+    <string name="onboarding_samsung_step3">打开“从不休眠的应用程序”，点击 + 键。</string>
+    <string name="onboarding_samsung_step4">选择 Tetheron，然后点击“添加”。</string>
+
+    <!-- ===== Onboarding: messages and contacts ===== -->
+    <string name="onboarding_messages_title">短信和联系人</string>
+    <string name="onboarding_messages_body">通过 Tetheron，你可以在电脑上查看和回复短信及彩信。默认短信应用保持不变，Tetheron 只会读取会话并发送你输入的内容。联系人权限用于显示号码对应的姓名，手机状态权限是为了让电脑显示哪张 SIM 卡有信号。</string>
+    <string name="onboarding_messages_allow">允许访问短信和联系人</string>
+    <string name="onboarding_messages_perm_messages">信息（短信和彩信）</string>
+    <string name="onboarding_messages_perm_contacts">联系人</string>
+    <string name="onboarding_messages_perm_phone">手机状态（SIM 卡和信号）</string>
+    <string name="onboarding_messages_note">已读状态不会同步回手机，Tetheron 也不会删除信息。详情请查看电脑端的“信息”页面。</string>
+
+    <!-- ===== Onboarding: photos and files ===== -->
+    <string name="onboarding_photos_title">图片和文件</string>
+    <!-- Downloads/Tether is a folder name; keep it as it is. -->
+    <string name="onboarding_photos_body">你可以在电脑上浏览本机的照片、截屏和视频，将它们拖到电脑上，也可以双向传输文件。电脑发送的文件会保存到 Downloads/Tether文件夹内。对于手机的照片访问权限仅限为读取。通过电脑删除照片时，每次都需要在手机上确认，除非你在手机设置中授予了所有文件访问权限。</string>
+    <string name="onboarding_photos_allow">允许访问照片和视频</string>
+    <string name="onboarding_photos_perm_photos">照片和视频</string>
+    <string name="onboarding_photos_perm_files">文件传输</string>
+    <string name="onboarding_photos_perm_files_detail">无需授权</string>
+
+    <!-- ===== Onboarding: calls ===== -->
+    <string name="onboarding_calls_title">通话</string>
+    <string name="onboarding_calls_body">你可以在电脑上查看来电、接听、拒接、挂断、拨号和浏览通话记录。电脑与本机通过蓝牙配对后，就能像车载免提设备一样播放通话音频。Tetheron 不会录制通话。</string>
+    <string name="onboarding_calls_allow">授予通话权限</string>
+    <string name="onboarding_calls_perm_calls">来电和正在进行的通话</string>
+    <string name="onboarding_calls_perm_calls_detail">手机状态和接听电话</string>
+    <string name="onboarding_calls_perm_log">通话记录和来电号码</string>
+    <string name="onboarding_calls_perm_dial">通过电脑拨号</string>
+    <string name="onboarding_calls_perm_bt">蓝牙（附近的设备）</string>
+    <string name="onboarding_calls_perm_bt_detail">允许电脑检查通话音频是否已连接</string>
+    <string name="onboarding_calls_note">要在电脑上听到通话声音，请在电脑提示时通过蓝牙与本机配对。你也可以稍后在设置中完成配对。</string>
+
+    <!-- ===== Onboarding: done ===== -->
+    <string name="onboarding_done_title">设置完成</string>
+    <string name="onboarding_done_body">Tetheron 已完成配对，正在后台运行。现在，本机的通知会显示在电脑上，你可以直接在电脑上回复或清除通知。\n\n你随时可以添加更多电脑、选择要同步通知的应用，或更改设备名称。</string>
+    <string name="onboarding_done_open">打开 Tetheron</string>
+
+    <!-- ===== Find your PC / Add a PC ===== -->
+    <!-- Screen title during first setup. -->
+    <string name="find_pc_title_onboarding">查找你的电脑</string>
+    <!-- Screen title when opened later from the home screen. -->
+    <string name="find_pc_title_add">添加电脑</string>
+    <string name="find_pc_intro">请在 Linux 电脑上安装 Tetheron，并将两台设备连接到同一个 Wi-Fi 网络。</string>
+    <string name="find_pc_scan_qr">扫描二维码</string>
+    <!-- "Show pairing QR…" is a menu entry of the desktop app. -->
+    <string name="find_pc_scan_qr_hint">推荐使用扫码配对。在电脑上打开 Tetheron，选择“显示配对二维码…”，然后用本机扫码。</string>
+    <string name="find_pc_code_title">或使用配对码配对</string>
+    <string name="find_pc_code_hint">在下方选择你的电脑，核对两台设备上显示的六位数字是否一致。</string>
+    <string name="find_pc_enter_address">输入地址</string>
+    <!-- Small label next to the heading while the app is not yet ready to search. -->
+    <string name="find_pc_starting">正在启动…</string>
+    <string name="find_pc_searching">正在搜索… 如果几秒后仍未找到电脑，请扫描电脑端 Tetheron 显示的二维码，或输入电脑的 IP 地址。部分路由器会阻止设备相互发现（即“AP 隔离”）。</string>
+    <!-- Button: closes an error message. -->
+    <string name="find_pc_dismiss">关闭</string>
+    <!-- Button: removes an address the user typed in from the list. -->
+    <string name="find_pc_remove">移除</string>
+    <!-- Button: starts pairing with the PC in this row. -->
+    <string name="find_pc_pair">配对</string>
+    <string name="find_pc_manual_title">输入电脑地址</string>
+    <!-- %1$s: port number, for example 7360. -->
+    <string name="find_pc_manual_text">输入电脑端 Tetheron 显示的 IP 地址或主机名。默认端口为 %1$s。</string>
+    <!-- Label of the address field: a host name or IP address, optionally followed by a colon and a port number. -->
+    <string name="find_pc_manual_label">主机名[:端口]</string>
+    <!-- %1$s: name or address of the PC. -->
+    <string name="find_pc_connecting">正在连接到 %1$s…</string>
+    <string name="find_pc_connecting_unnamed">正在连接到你的电脑…</string>
+    <!-- The two addresses are examples; keep them as they are. -->
+    <string name="find_pc_error_address">请输入类似 192.168.1.20 或 myhost:7360 的地址</string>
+    <string name="find_pc_error_qr_no_address">二维码中没有可访问的地址</string>
+    <!-- %1$s: the host name the user typed. -->
+    <string name="find_pc_error_resolve">无法解析 %1$s</string>
+    <string name="find_pc_error_failed">连接失败</string>
+    <!-- %1$s: name or address of the PC. %2$s: technical reason, in English, or the text of find_pc_error_no_response. -->
+    <string name="find_pc_error_unreachable">无法连接到 %1$s：%2$s</string>
+    <!-- Used as the reason (%2$s) in find_pc_error_unreachable. -->
+    <string name="find_pc_error_no_response">无响应</string>
+
+    <!-- ===== QR scanner ===== -->
+    <string name="qr_title">扫描二维码</string>
+    <!-- "Show pairing QR…" is a menu entry of the desktop app. -->
+    <string name="qr_hint">在电脑上打开 Tetheron，选择“显示配对二维码…”。</string>
+    <string name="qr_camera_needed">扫描二维码需要相机权限。</string>
+    <string name="qr_camera_requesting">正在请求相机权限…</string>
+    <string name="qr_try_again">重试</string>
+
+    <!-- ===== Pairing: notification ===== -->
+    <!-- %1$s: name of the PC. -->
+    <string name="pairing_request_title">来自 %1$s 的配对请求</string>
+    <string name="pairing_request_text">打开 Tetheron，核对配对码并确认</string>
+
+    <!-- ===== Pairing: code comparison screen ===== -->
+    <!-- %1$s: name of the PC. -->
+    <string name="pairing_waiting_reveal">正在等待 %1$s 继续配对…</string>
+    <!-- %1$s: name of the PC. -->
+    <string name="pairing_waiting_peer">正在等待 %1$s…</string>
+    <string name="pairing_cancel">取消</string>
+    <!-- %1$s: name of the PC. The PC started the pairing. -->
+    <string name="pairing_title_inbound">%1$s 请求配对</string>
+    <!-- %1$s: name of the PC. The phone started the pairing. -->
+    <string name="pairing_title_outbound">与 %1$s 配对</string>
+    <string name="pairing_compare">请与电脑上显示的配对码进行核对。仅在两者一致时确认。</string>
+    <!-- %1$s: shortened technical id of the PC, for example 3fa9c2d1…7b0e. -->
+    <string name="pairing_pc_id">电脑 ID：%1$s</string>
+    <!-- Countdown. %1$d: seconds; "s" is the abbreviation of "seconds". -->
+    <string name="pairing_seconds_left">还剩 %1$d 秒</string>
+    <string name="pairing_finishing">即将完成…</string>
+    <string name="pairing_waiting_confirm">正在等待电脑确认…</string>
+    <string name="pairing_peer_confirmed">电脑已确认。</string>
+    <!-- Button: the user confirms that phone and PC show the same code. -->
+    <string name="pairing_codes_match">配对码一致</string>
+    <string name="pairing_reject">拒绝</string>
+    <!-- %1$s: name of the PC. -->
+    <string name="pairing_done_title">已与 %1$s 配对</string>
+    <string name="pairing_done_text">本机已固定这台电脑的密钥。此后，该电脑只有使用此密钥才能连接。</string>
+    <string name="pairing_failed_title">配对尚未完成</string>
+    <string name="pairing_none">当前没有正在进行的配对。</string>
+
+    <!-- ===== Pairing: why it did not complete ===== -->
+    <!-- Stands in for the name of the PC at the start of a sentence (%1$s in the pair_fail_ strings below) when the name is not known. -->
+    <string name="pair_peer_fallback">此电脑</string>
+    <!-- Stands in for the name of the PC inside a sentence (pair_fail_user_pc, pair_fail_disconnected) when the name is not known. -->
+    <string name="pair_peer_fallback_mid">此电脑</string>
+    <!-- In all pair_fail_ strings, %1$s is the name of the PC unless noted. -->
+    <string name="pair_fail_upgrade_pc">%1$s 上的 Tetheron 版本过旧，不支持使用配对码。请更新电脑端 Tetheron，或扫描电脑上显示的配对二维码。</string>
+    <string name="pair_fail_upgrade_phone">要使用配对码与 %1$s 配对，需要更新本机的 Tetheron。请更新手机端 Tetheron，或扫描电脑上显示的配对二维码。</string>
+    <string name="pair_fail_rate">尝试次数过多。请稍后重试，或从电脑端发起配对。</string>
+    <string name="pair_fail_mismatch_qr">电脑未接受该二维码，可能是二维码已过期。请在电脑上生成新的二维码并重新扫描。</string>
+    <string name="pair_fail_mismatch_code">配对验证未通过，未与任何设备配对。请重试，或扫描电脑上显示的配对二维码。</string>
+    <string name="pair_fail_busy">%1$s 正在与另一台设备配对。请稍后重试。</string>
+    <string name="pair_fail_timeout">配对超时（60 秒）。请重试。</string>
+    <string name="pair_fail_user_pc">%1$s 拒绝了配对请求。</string>
+    <string name="pair_fail_user_phone">你已取消配对。</string>
+    <string name="pair_fail_disconnected">与 %1$s 的连接已断开。</string>
+    <string name="pair_fail_identity">响应的电脑与二维码所指的电脑不符。请在电脑上生成新的二维码并重新扫描。</string>
+    <string name="pair_fail_protocol">本机无法处理 %1$s 发来的响应。请更新两台设备上的 Tetheron 后重试。</string>
+    <!-- %1$s: a technical reason code, in English. -->
+    <string name="pair_fail_other">配对失败（%1$s）。</string>
+
+    <!-- ===== Companion device registration (after pairing) ===== -->
+    <!-- %1$s: name of the PC, or the text of cdm_fallback_pc. -->
+    <string name="cdm_title">将 %1$s 注册为配套设备</string>
+    <!-- Stands in for the name of the PC in cdm_title and in Android's own confirmation dialog when the name is not known. -->
+    <string name="cdm_fallback_pc">你的电脑</string>
+    <string name="cdm_body">Android 允许管理配套设备的应用在后台更稳定地运行，也允许 Tetheron 查看通知中的一次性验证码。请在系统对话框中确认以完成注册。</string>
+    <string name="cdm_body_unavailable">当前 Android 版本仅允许系统应用注册配套设备，已跳过此步骤。Tetheron 仍可正常使用，设置通话功能时可通过蓝牙注册。</string>
+    <string name="cdm_register">注册配套设备</string>
+    <string name="cdm_skip">跳过</string>
+    <string name="cdm_linked">已关联为配套设备。</string>
+    <string name="cdm_cancelled">已取消关联。你可以跳过此步骤继续操作。</string>
+    <string name="cdm_unavailable">当前 Android 版本仅允许系统应用注册配套设备。即使不注册也能使用 Tetheron，设置通话功能时可通过蓝牙注册。</string>
+    <!-- %1$s: reason given by Android, in English, or the text of cdm_error_unknown. -->
+    <string name="cdm_failed_reason">无法注册为配套设备（%1$s）。你可以跳过此步骤继续操作。</string>
+    <!-- Used as the reason (%1$s) in cdm_failed_reason. -->
+    <string name="cdm_error_unknown">未知</string>
+    <string name="cdm_failed">无法注册为配套设备。你可以跳过此步骤继续操作。</string>
+
+    <!-- ===== Home ===== -->
+    <string name="home_add_pc">添加电脑</string>
+    <string name="home_banner_listener_off">通知使用权已关闭，通知不会同步到电脑。</string>
+    <!-- Button: opens the settings page where the problem can be fixed. -->
+    <string name="home_banner_fix">去设置</string>
+    <string name="home_banner_service_stopped">后台服务已停止。</string>
+    <!-- Button: starts the background service. -->
+    <string name="home_banner_start">启动</string>
+    <string name="home_paired_pcs">已配对的电脑</string>
+    <!-- "Add PC" is the text of home_add_pc. -->
+    <string name="home_no_pc">尚未配对电脑。点击“添加电脑”，即可在网络中查找 Linux 电脑、扫描配对二维码或输入电脑地址。</string>
+    <string name="home_notifications">通知</string>
+    <string name="home_sync_notifications">同步通知</string>
+    <string name="home_sync_notifications_desc">将本机通知同步到已配对的电脑</string>
+    <!-- Heading of the list of apps whose notifications can be mirrored. -->
+    <string name="home_apps">应用</string>
+    <!-- Shown under an app in that list. -->
+    <string name="home_app_recent">近期发送过通知的应用</string>
+    <!-- Connection state of a paired PC. -->
+    <string name="home_status_connected">已连接</string>
+    <string name="home_status_lost_trust">电脑已不再信任本机，请解除配对后重新配对</string>
+    <string name="home_status_held_local">你已断开连接，点击“连接”即可重新连接</string>
+    <string name="home_status_held_shutdown">电脑端 Tetheron 已关闭，重新打开后将自动连接</string>
+    <string name="home_status_held_remote">电脑已断开连接，点击“连接”即可重新连接</string>
+    <string name="home_status_connecting">正在连接…</string>
+    <string name="home_status_not_connected">未连接</string>
+    <!-- The battery level this phone last reported to the PC. %1$d: percent. Write a literal percent sign as %%. -->
+    <string name="home_battery_sent">已同步电量：%1$d%%</string>
+    <!-- As home_battery_sent, while the phone is charging. -->
+    <string name="home_battery_sent_charging">已同步电量：%1$d%%，正在充电</string>
+    <string name="home_online_now">当前在线</string>
+    <!-- %1$s: a relative time from Android, already in the user's language, for example "5 minutes ago". -->
+    <string name="home_last_seen">上次在线：%1$s</string>
+    <!-- The PC has never connected. -->
+    <string name="home_last_seen_never">从未上线</string>
+    <!-- %1$s: network address of the PC, for example 192.168.1.20:7360. -->
+    <string name="home_address">地址：%1$s</string>
+    <string name="home_disconnect">断开连接</string>
+    <string name="home_send_files">发送文件</string>
+    <string name="home_unpair">解除配对</string>
+    <!-- Dialog title. %1$s: name of the PC. -->
+    <string name="home_unpair_title">要与 %1$s 解除配对吗？</string>
+    <string name="home_unpair_text">解除配对后，本机会通知电脑忘记这部手机，并从本机移除该电脑的密钥。你可以随时重新配对。</string>
+    <!-- Bluetooth state between this phone and the PC, one line on the PC's card. -->
+    <string name="home_bt_permission_missing">蓝牙：未授权</string>
+    <string name="home_bt_off">蓝牙：已关闭</string>
+    <string name="home_bt_connected">蓝牙：已连接，可通过电脑播放通话音频</string>
+    <string name="home_bt_bonded">蓝牙：已配对，通话音频未连接</string>
+    <string name="home_bt_not_paired">蓝牙：未配对</string>
+    <!-- %1$s: Bluetooth name of the PC. -->
+    <string name="home_bt_not_paired_with">蓝牙：尚未与 %1$s 配对</string>
+
+    <!-- ===== Settings ===== -->
+    <string name="settings_title">设置</string>
+    <string name="settings_device_name">设备名称</string>
+    <string name="settings_device_name_hint">此名称会显示在电脑上，也用于网络发现。下次连接时生效。</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_run_on_boot">开机自启动</string>
+    <string name="settings_run_on_boot_desc">手机重启或 Tetheron 更新后自动启动后台服务</string>
+    <string name="settings_include_ongoing">包括持续显示的通知</string>
+    <string name="settings_include_ongoing_desc">同时同步下载、导航和正在运行的服务等常驻通知</string>
+    <string name="settings_features_title">同步到电脑的功能</string>
+    <string name="settings_features_hint">关闭某项功能后，下次连接时电脑将不再显示该功能。</string>
+    <string name="settings_permission_missing">尚未授权，点击即可授权</string>
+    <string name="settings_messages">信息</string>
+    <string name="settings_messages_desc">查看和回复短信及彩信</string>
+    <string name="settings_contacts">联系人</string>
+    <string name="settings_contacts_desc">显示来电和信息联系人的姓名及照片</string>
+    <string name="settings_media">媒体控制</string>
+    <string name="settings_media_desc">在电脑上查看正在播放的内容并控制播放</string>
+    <string name="settings_media_needs_access">需要通知使用权</string>
+    <string name="settings_photos">照片</string>
+    <string name="settings_photos_desc">浏览和复制照片、截屏及视频</string>
+    <string name="settings_auto_accept">自动接收文件</string>
+    <!-- Downloads/Tether is a folder name; keep it as it is. -->
+    <string name="settings_auto_accept_desc">已配对电脑发来的文件会直接保存到 Downloads/Tether文件夹，无需确认</string>
+    <string name="settings_clipboard">剪贴板</string>
+    <string name="settings_clipboard_desc">允许电脑写入本机剪贴板。要将本机剪贴板内容发送到电脑，请使用快捷设置图块</string>
+    <string name="settings_calls">通话</string>
+    <string name="settings_calls_desc">在电脑上接收来电提醒、接听、拒接、挂断、静音和拨号</string>
+    <string name="settings_call_log">通话记录</string>
+    <string name="settings_call_log_desc">在电脑上查看最近通话、未接来电和已拨电话</string>
+    <string name="settings_bluetooth">蓝牙通话</string>
+    <string name="settings_bluetooth_desc">允许电脑查看本机的蓝牙配对和通话音频连接状态</string>
+    <!-- "Nearby devices" is Android's name for the Bluetooth permission. -->
+    <string name="settings_bluetooth_missing">尚未授予“附近的设备”权限，点击即可授权</string>
+    <string name="settings_call_audio">将电脑设为通话音频设备</string>
+    <string name="settings_call_audio_desc">在蓝牙设置中与电脑配对并保持连接，Android 就会通过电脑播放通话音频。如需通过电脑通话，请断开耳机等其他音频设备的连接。</string>
+    <string name="settings_signal">信号和 SIM 卡状态</string>
+    <string name="settings_signal_desc">授予读取手机状态的权限，即可在电脑上查看信号强度和运营商</string>
+    <!-- Heading: permissions that are granted on a page of Android's settings. -->
+    <string name="settings_special_access">特殊应用权限</string>
+    <string name="settings_dnd">勿扰模式使用权</string>
+    <string name="settings_dnd_granted">已授权，可通过电脑更改勿扰模式</string>
+    <string name="settings_dnd_needed">通过电脑更改勿扰模式需要此权限</string>
+    <string name="settings_fullscreen">全屏提醒</string>
+    <string name="settings_fullscreen_granted">已授权，“查找手机”可在锁屏界面显示</string>
+    <string name="settings_fullscreen_needed">需要此权限才能在锁屏界面显示“查找手机”</string>
+    <string name="settings_all_files">所有文件访问权限</string>
+    <string name="settings_all_files_granted">已授权，通过电脑删除照片时无需在手机上确认</string>
+    <string name="settings_all_files_optional">可选。允许电脑直接删除照片，无需在手机上确认</string>
+    <string name="settings_notif_access">通知权限</string>
+    <string name="settings_notif_access_needed">同步通知和控制媒体播放需要此权限</string>
+    <string name="settings_service_title">后台服务</string>
+    <!-- %1$s: port number, for example 7360. -->
+    <string name="settings_service_running">运行中（正在监听端口 %1$s）</string>
+    <string name="settings_service_stopped">已停止</string>
+    <string name="settings_service_stop">停止服务</string>
+    <string name="settings_service_start">启动服务</string>
+    <string name="settings_device_id_title">本机设备 ID</string>
+    <!-- Shown in place of the device id while it is being created. -->
+    <string name="settings_device_id_generating">正在生成…</string>
+    <string name="settings_device_id_hint">本机 TLS 密钥的 SHA-256 指纹。配对后，电脑上会显示相同的指纹。</string>
+    <!-- %1$s: version number, for example 0.5.0. Keep "Tetheron" and "GPL-3.0-or-later" as they are. -->
+    <string name="settings_about">Tetheron %1$s · 协议 v1 · GPL-3.0-or-later</string>
+
+    <!-- ===== SIM names sent to the PC ===== -->
+    <!-- %1$d: number of the SIM slot, starting at 1. -->
+    <string name="sim_slot_label">SIM 卡 %1$d</string>
+
+    <!-- ===== Find my phone ===== -->
+    <string name="ring_title">电脑已发起“查找手机”，本机正在响铃</string>
+    <!-- "Stop" is the text of action_stop. -->
+    <string name="ring_text">点击“停止”即可静音</string>
+    <string name="ring_auto_stop">响铃将在一分钟后自动停止。</string>
+
+    <!-- ===== Clipboard: Quick Settings tile and "Send clipboard" ===== -->
+    <string name="tile_send_clipboard">发送剪贴板内容</string>
+    <!-- Second line of the Quick Settings tile. %1$d: number of connected PCs. Keep it very short. -->
+    <plurals name="tile_connected">
+        <item quantity="other">%1$d 台电脑</item>
+    </plurals>
+    <!-- Second line of the Quick Settings tile. Keep it very short. -->
+    <string name="tile_not_connected">未连接</string>
+    <!-- Dialog title, followed by a list of PCs to choose from. -->
+    <string name="clipboard_pick_title">将剪贴板内容发送至</string>
+    <string name="clipboard_empty">剪贴板为空</string>
+    <!-- %1$s: name of the PC. -->
+    <string name="clipboard_sent">已将剪贴板内容发送到 %1$s</string>
+    <string name="clipboard_nothing_sent">未发送任何内容</string>
+
+    <!-- ===== Share sheet ("Send to PC") ===== -->
+    <!-- Name of this app in Android's share sheet. Keep it short. -->
+    <string name="share_target_label">发送到电脑</string>
+    <string name="share_nothing">没有可分享的内容</string>
+    <string name="share_no_pc">未连接到电脑</string>
+    <!-- Dialog title, followed by a list of PCs to choose from. %1$d: number of files. -->
+    <plurals name="share_pick_files_title">
+        <item quantity="other">将 %1$d 个文件发送至</item>
+    </plurals>
+    <!-- Dialog title when sharing text, followed by a list of PCs to choose from. -->
+    <string name="share_pick_text_title">分享给</string>
+    <!-- %1$s: name of the PC. -->
+    <string name="share_sent">已发送到 %1$s</string>
+    <string name="share_failed">发送失败</string>
+    <string name="share_unreadable">无法读取分享的文件</string>
+    <!-- %1$d: number of files. %2$s: name of the PC. -->
+    <plurals name="share_sending">
+        <item quantity="other">正在向 %2$s 发送 %1$d 个文件</item>
+    </plurals>
+
+    <!-- ===== File transfer notifications: receiving ===== -->
+    <!-- %1$s: name of the PC. %2$d: number of files. %3$s: total size, for example 4.2 MB. -->
+    <plurals name="files_offer_title">
+        <item quantity="other">%1$s 请求发送 %2$d 个文件（%3$s）</item>
+    </plurals>
+    <string name="files_accept">接收</string>
+    <string name="files_decline">拒绝</string>
+    <!-- %1$s: file name. -->
+    <string name="files_receiving_one">正在接收 %1$s</string>
+    <!-- %1$d: number of files. -->
+    <plurals name="files_receiving_many">
+        <item quantity="other">正在接收 %1$d 个文件</item>
+    </plurals>
+    <!-- Progress. %1$d: files finished. %2$d: files in total; the form depends on %2$d. %3$d: percent of the data. Write a literal percent sign as %%. -->
+    <plurals name="files_receiving_progress">
+        <item quantity="other">已完成 %1$d/%2$d · %3$d%%</item>
+    </plurals>
+    <!-- %1$d: number of files. -->
+    <plurals name="files_received">
+        <item quantity="other">已接收 %1$d 个文件</item>
+    </plurals>
+    <!-- %1$d: files received. %2$d: files in total; the form depends on %2$d. -->
+    <plurals name="files_received_partial">
+        <item quantity="other">已接收 %1$d 个文件，共 %2$d 个</item>
+    </plurals>
+    <string name="files_receive_failed">文件传输失败</string>
+    <!-- Downloads/Tether is a folder name; keep it as it is. -->
+    <string name="files_saved">已保存到 Downloads/Tether 文件夹</string>
+
+    <!-- ===== File transfer notifications: sending ===== -->
+    <string name="files_not_connected_title">未连接</string>
+    <string name="files_not_connected_text">电脑未连接或不接受文件。</string>
+    <string name="files_nothing_title">没有可发送的内容</string>
+    <string name="files_nothing_text">无法读取分享的内容。</string>
+    <!-- %1$s: file name. -->
+    <string name="files_sending_one">正在发送 %1$s</string>
+    <!-- %1$d: number of files. -->
+    <plurals name="files_sending_many">
+        <item quantity="other">正在发送 %1$d 个文件</item>
+    </plurals>
+    <!-- %1$s: name of the PC. -->
+    <string name="files_waiting_accept">正在等待 %1$s 接收…</string>
+    <string name="files_not_accepted_title">对方未接收</string>
+    <!-- %1$s: name of the PC. -->
+    <string name="files_not_accepted_text">%1$s 未及时响应。</string>
+    <string name="files_declined_title">对方已拒绝</string>
+    <!-- %1$s: name of the PC. %2$s: a technical reason code, in English. -->
+    <string name="files_declined_text">%1$s 拒绝接收文件（%2$s）。</string>
+    <string name="files_cancelled_title">已取消</string>
+    <!-- %1$s: name of the PC. -->
+    <string name="files_cancelled_text">%1$s 已取消传输。</string>
+    <!-- %1$s: name of the PC. -->
+    <string name="files_sent">已发送到 %1$s</string>
+    <!-- %1$d: files sent. %2$d: files in total; the form depends on %2$d. -->
+    <plurals name="files_sent_partial">
+        <item quantity="other">已发送 %1$d 个，共 %2$d 个</item>
+    </plurals>
+    <string name="files_send_failed_title">传输失败</string>
+    <!-- Text of the "Transfer failed" notification when no technical reason is known. -->
+    <string name="files_connection_lost">连接丢失</string>
+
+    <!-- ===== Photos: deleting from the PC ===== -->
+    <string name="photos_delete_title">确认删除</string>
+    <!-- %1$s: name of the PC, or the text of common_your_pc_start. %2$d: number of photos or videos. -->
+    <plurals name="photos_delete_text">
+        <item quantity="other">%1$s 请求从本机删除 %2$d 个项目。点击以确认。</item>
+    </plurals>
+
+    <!-- ===== Bluetooth for calls: guidance notifications ===== -->
+    <!-- In all bt_ strings, %1$s is the name of the PC. -->
+    <string name="bt_pair_title">通过蓝牙与 %1$s 配对</string>
+    <string name="bt_pair_text">%1$s 想要通过本机通话。点击此通知，让其他设备可发现本机，然后接受配对请求并核对两台设备上的配对码是否一致。</string>
+    <string name="bt_turn_on_title">开启蓝牙以使用通话功能</string>
+    <string name="bt_turn_on_text">%1$s 需要通过蓝牙播放通话音频。点击即可开启蓝牙。</string>
+    <string name="bt_connect_title">将通话音频连接到 %1$s</string>
+    <string name="bt_connect_text">打开蓝牙设置，点击 %1$s 进行连接，即可通过电脑播放通话音频。</string>
+</resources>
