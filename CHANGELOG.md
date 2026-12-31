@@ -9,9 +9,10 @@ major feature release and may change the wire protocol additively).
 ## [Unreleased]
 
 ### Added
-- **Simplified Chinese** for the Android app, offered under Settings, Apps,
-  Tetheron, Language. The desktop app is not translated yet. Translated by
-  dongfang20101113 (#55, #56).
+- **Simplified Chinese** for the Android app, desktop app and daemon
+  notifications. The phone offers it under Settings, Apps, Tetheron, Language.
+  The desktop follows the session language. Translated by dongfang20101113
+  (#55, #56).
 - **Builds for 64-bit ARM** (`aarch64`, `arm64`), for example Linux on Apple
   silicon. Each release also carries `tether_<version>-1_arm64.deb`,
   `tether-<version>-linux-aarch64.tar.gz` and
