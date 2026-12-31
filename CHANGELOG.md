@@ -9,6 +9,7 @@ major feature release and may change the wire protocol additively).
 ## [Unreleased]
 
 ### Added
+- Simplified Chinese translation for the Android app (#55).
 - **Builds for 64-bit ARM** (`aarch64`, `arm64`), for example Linux on Apple
   silicon. Each release also carries `tether_<version>-1_arm64.deb`,
   `tether-<version>-linux-aarch64.tar.gz` and
