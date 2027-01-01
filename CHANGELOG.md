@@ -31,6 +31,9 @@ major feature release and may change the wire protocol additively).
   Translated by kusaida (#46).
 - `tether-cli completions <bash|zsh|fish>` prints a tab completion script for
   the shell. Contributed by ysfce (#44).
+- The tarball installer suggests a `zypper` command on openSUSE. The app
+  and daemon name the Tumbleweed packages for missing GStreamer plug-ins
+  and the virtual camera (#9).
 
 ### Security
 - zbus 5.19.1. With earlier versions one D-Bus message with a header field
