@@ -43,6 +43,11 @@ major feature release and may change the wire protocol additively).
   processor and names the one to download. Before, its check passed and it
   installed programs that could not start.
 
+### Fixed
+- In Messages, email addresses with the same digits no longer count as the
+  same recipient. Those digits no longer suggest unrelated phone numbers
+  (#61).
+
 ## [0.6.0] - 2026-12-15
 
 Hardening and tester feedback (Milestone 4.4).
