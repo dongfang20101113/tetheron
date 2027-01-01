@@ -37,6 +37,10 @@ major feature release and may change the wire protocol additively).
   stop the daemon and the app from reading the bus (RUSTSEC-2026-0724).
 
 ### Changed
+- The desktop app now says **Tetheron** in menus, preferences and messages.
+  The phone also uses **Tetheron** when it has no name to announce on the
+  local network. Commands, paths and the virtual camera name are unchanged
+  (#4).
 - Android build: Android Gradle Plugin 9.5, Kotlin 2.5, Wire 7.2, Compose
   2026.12 and the other libraries' current versions. The app is compiled
   against Android 17 (API 37.2); it still targets Android 15 and runs on
