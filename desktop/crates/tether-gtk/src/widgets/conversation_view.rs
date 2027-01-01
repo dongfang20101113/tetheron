@@ -1156,7 +1156,7 @@ impl ConversationView {
             return;
         }
         self.ensure_contacts();
-        let digits: String = query.chars().filter(|c| c.is_ascii_digit()).collect();
+        let digits = util::phone_digits(&query);
         let chosen: Vec<String> = imp
             .recipients
             .borrow()
