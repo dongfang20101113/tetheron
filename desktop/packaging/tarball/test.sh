@@ -44,6 +44,8 @@ done
 
 # Model the two builds of libopenh264-8 without depending on host codecs.
 sed -n '/^have_h264_decoder() {/,/^}/p' install.sh >"$tmp/decoder.sh"
+# The sourced decoder calls the three stubs below indirectly.
+# shellcheck disable=SC2317
 (
     # shellcheck disable=SC1091
     . "$tmp/decoder.sh"
