@@ -58,8 +58,7 @@ impl PauseBook {
 
 #[zbus::proxy(
     interface = "org.mpris.MediaPlayer2.Player",
-    default_path = "/org/mpris/MediaPlayer2",
-    gen_blocking = false
+    default_path = "/org/mpris/MediaPlayer2"
 )]
 trait Player {
     fn pause(&self) -> zbus::Result<()>;
@@ -93,7 +92,6 @@ pub async fn list_players(conn: &Connection) -> Vec<(String, String)> {
 async fn player(conn: &Connection, name: &str) -> Option<PlayerProxy<'static>> {
     PlayerProxy::builder(conn)
         .destination(name.to_string())
-        .ok()?
         .cache_properties(zbus::proxy::CacheProperties::No)
         .build()
         .await
